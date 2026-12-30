@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu et commande</title>
+<meta name="description" content="Consultez le menu et commandez sur WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123a5e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="bandeau" id="bandeau" hidden></p>
+<header>
+  <div class="barre">
+    <p class="statut" id="statut"></p>
+    <button class="langue" id="langue" type="button"></button>
+  </div>
+  <h1 id="nom"></h1>
+  <p class="accroche" id="accroche"></p>
+  <!-- Alger la Blanche : maisons en gradins au-dessus de la baie -->
+  <svg class="ville" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="318" cy="42" r="20" fill="#f4b93a"/>
+    <g fill="#fff">
+      <path d="M0 150V96h34V74h30V56h34V38h26V24h34v16h28v20h32v18h36v16h40v14h46v12h60v30z"/>
+    </g>
+    <g fill="#d5e3ec">
+      <path d="M34 74h8v76h-8zM64 56h8v94h-8zM98 38h8v112h-8zM158 40h8v110h-8zM186 60h8v90h-8zM218 78h8v72h-8zM254 94h8v56h-8zM294 108h8v42h-8z"/>
+    </g>
+    <g fill="#123a5e">
+      <path d="M12 112h9v13h-9zM48 90h8v12h-8zM80 74h8v13h-8zM80 104h8v13h-8zM112 56h7v12h-7zM136 40h9v14h-9zM136 72h9v14h-9zM170 62h8v12h-8zM170 94h8v12h-8zM202 80h8v12h-8zM234 96h9v12h-9zM274 110h8v11h-8zM48 118h8v12h-8zM112 90h7v12h-7z"/>
+    </g>
+    <path d="M0 136q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v14H0z" fill="#2b7a9b"/>
+  </svg>
+</header>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<section class="infos">
+  <h2 id="t-infos"></h2>
+  <p id="adresse"></p>
+  <p class="actions"><a id="carte" target="_blank" rel="noopener"></a><a id="appel" hidden></a></p>
+  <dl id="horaires"></dl>
+</section>
+<aside class="panier" id="panier" hidden>
+  <details id="details">
+    <summary><span id="resume"></span><strong id="total"></strong></summary>
+    <ul id="lignes"></ul>
+  </details>
+  <label for="note" id="l-note"></label>
+  <input id="note" type="text" maxlength="200" autocomplete="off">
+  <p class="alerte" id="alerte" hidden></p>
+  <a class="commander" id="commander" target="_blank" rel="noopener"></a>
+</aside>
+<p class="sr" id="annonce" role="status"></p>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
