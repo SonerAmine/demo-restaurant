@@ -51,10 +51,17 @@
     return false;
   }
 
+  const calme = matchMedia("(prefers-reduced-motion: reduce)");
+  // Petit retour visuel : le chiffre qui vient de changer réagit.
+  function reagir(e) {
+    if (!calme.matches) e.animate([{ transform: "scale(1.22)" }, { transform: "scale(1)" }],
+      { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+  }
   function changer(plat, delta) {
     panier[plat.id] = Math.max(0, (panier[plat.id] || 0) + delta);
     afficherQuantite(plat);
     afficherPanier();
+    if (panier[plat.id]) { reagir($("q-" + plat.id).querySelector("output")); }
     $("annonce").textContent = plat.nom[L] + " : " + panier[plat.id];
   }
   function afficherQuantite(plat) {
@@ -67,6 +74,7 @@
     const n = choisis.reduce((s, p) => s + panier[p.id], 0);
     const total = choisis.reduce((s, p) => s + panier[p.id] * p.prix, 0);
     $("panier").hidden = n === 0;
+    if (!n) return;
     $("resume").textContent = t.articles(n);
     $("total").textContent = prix(total);
     $("lignes").replaceChildren(...choisis.map(p => {
@@ -81,11 +89,24 @@
   }
 
   function afficherStatut() {
-    const t = T[L], ouvert = estOuvert(maintenant());
+    const t = T[L], now = maintenant(), ouvert = estOuvert(now);
+    document.documentElement.classList.toggle("nuit", now.min < 7 * 60 || now.min >= 19 * 60);
     $("statut").textContent = ouvert ? t.ouvert : t.ferme;
     $("statut").classList.toggle("ouvert", ouvert);
     $("alerte").hidden = ouvert;
     $("alerte").textContent = t.alerte;
+  }
+
+  // Souligne dans la barre la partie du menu que l’on est en train de lire.
+  let veilleur;
+  function suivreSections() {
+    veilleur?.disconnect();
+    veilleur = new IntersectionObserver(es => es.forEach(e => {
+      const a = $("nav").querySelector(`[href="#${e.target.id}"]`);
+      if (!a) return;
+      if (e.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    }), { rootMargin: "-25% 0px -74% 0px" });
+    $("menu").querySelectorAll("section").forEach(s => veilleur.observe(s));
   }
 
   function afficher() {
@@ -124,6 +145,7 @@
       return s;
     }));
     plats.forEach(afficherQuantite);
+    suivreSections();
 
     $("t-infos").textContent = t.infos;
     $("adresse").textContent = C.adresse[L];
@@ -145,7 +167,7 @@
   $("langue").onclick = () => {
     L = L === "fr" ? "ar" : "fr";
     try { localStorage.setItem("langue", L); } catch {}
-    afficher();
+    if (document.startViewTransition && !calme.matches) document.startViewTransition(afficher); else afficher();
   };
   $("note").oninput = afficherPanier;
   afficher();

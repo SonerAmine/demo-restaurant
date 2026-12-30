@@ -7,6 +7,7 @@
 <meta name="description" content="Consultez le menu et commandez sur WhatsApp.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#123a5e">
+<link rel="preload" href="polices/lalezar-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,17 +21,19 @@
   <p class="accroche" id="accroche"></p>
   <!-- Alger la Blanche : maisons en gradins au-dessus de la baie -->
   <svg class="ville" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle cx="318" cy="42" r="20" fill="#f4b93a"/>
-    <g fill="#fff">
-      <path d="M0 150V96h34V74h30V56h34V38h26V24h34v16h28v20h32v18h36v16h40v14h46v12h60v30z"/>
-    </g>
-    <g fill="#d5e3ec">
-      <path d="M34 74h8v76h-8zM64 56h8v94h-8zM98 38h8v112h-8zM158 40h8v110h-8zM186 60h8v90h-8zM218 78h8v72h-8zM254 94h8v56h-8zM294 108h8v42h-8z"/>
-    </g>
-    <g fill="#123a5e">
-      <path d="M12 112h9v13h-9zM48 90h8v12h-8zM80 74h8v13h-8zM80 104h8v13h-8zM112 56h7v12h-7zM136 40h9v14h-9zM136 72h9v14h-9zM170 62h8v12h-8zM170 94h8v12h-8zM202 80h8v12h-8zM234 96h9v12h-9zM274 110h8v11h-8zM48 118h8v12h-8zM112 90h7v12h-7z"/>
-    </g>
-    <path d="M0 136q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v14H0z" fill="#2b7a9b"/>
+    <g class="astre"><circle class="soleil" cx="318" cy="42" r="20"/><path class="lune" d="M326 22a21 21 0 1 0 12 34 18 18 0 0 1-12-34z"/></g>
+    <g class="maison" style="--d:330ms"><path fill="#fff" d="M0 96h34.5v64h-34.5z"/><path class="fenetre" d="M12 112h8v13h-8z"/></g>
+    <g class="maison" style="--d:265ms"><path fill="#fff" d="M34 74h30.5v86h-30.5z"/><path fill="#d5e3ec" d="M34 74h8v86h-8z"/><path class="fenetre" d="M48 90h8v13h-8z"/><path class="fenetre" d="M48 118h8v13h-8z"/></g>
+    <g class="maison" style="--d:180ms"><path fill="#fff" d="M64 56h34.5v104h-34.5z"/><path fill="#d5e3ec" d="M64 56h8v104h-8z"/><path class="fenetre" d="M80 74h8v13h-8z"/><path class="fenetre" d="M80 104h8v13h-8z"/></g>
+    <g class="maison" style="--d:70ms"><path fill="#fff" d="M98 38h26.5v122h-26.5z"/><path fill="#d5e3ec" d="M98 38h8v122h-8z"/><path class="fenetre" d="M111 56h8v13h-8z"/><path class="fenetre" d="M111 90h8v13h-8z"/></g>
+    <g class="maison" style="--d:0ms"><path fill="#fff" d="M124 24h34.5v136h-34.5z"/><path fill="#d5e3ec" d="M124 24h8v136h-8z"/><path class="fenetre" d="M136 40h8v13h-8z"/><path class="fenetre" d="M136 72h8v13h-8z"/></g>
+    <g class="maison" style="--d:130ms"><path fill="#fff" d="M158 40h28.5v120h-28.5z"/><path fill="#d5e3ec" d="M158 40h8v120h-8z"/><path class="fenetre" d="M170 62h8v13h-8z"/><path class="fenetre" d="M170 94h8v13h-8z"/></g>
+    <g class="maison" style="--d:225ms"><path fill="#fff" d="M186 60h32.5v100h-32.5z"/><path fill="#d5e3ec" d="M186 60h8v100h-8z"/><path class="fenetre" d="M202 80h8v13h-8z"/></g>
+    <g class="maison" style="--d:300ms"><path fill="#fff" d="M218 78h36.5v82h-36.5z"/><path fill="#d5e3ec" d="M218 78h8v82h-8z"/><path class="fenetre" d="M234 96h8v13h-8z"/></g>
+    <g class="maison" style="--d:355ms"><path fill="#fff" d="M254 94h40.5v66h-40.5z"/><path fill="#d5e3ec" d="M254 94h8v66h-8z"/><path class="fenetre" d="M274 110h8v13h-8z"/></g>
+    <g class="maison" style="--d:375ms"><path fill="#fff" d="M294 108h46.5v52h-46.5z"/><path fill="#d5e3ec" d="M294 108h8v52h-8z"/></g>
+    <g class="maison" style="--d:390ms"><path fill="#fff" d="M340 120h60.5v40h-60.5z"/></g>
+    <path d="M0 136q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v14H0z" class="mer"/>
   </svg>
 </header>
 <nav id="nav"></nav>
